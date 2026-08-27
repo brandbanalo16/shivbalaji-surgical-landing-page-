@@ -28,9 +28,12 @@ const bannerData = [
   },
 ];
 
+import { useRouter } from 'next/navigation';
+
 export default function Hero() {
   const [formData, setFormData] = React.useState({ name: '', phone: '', email: '', city: '', message: '' });
   const [status, setStatus] = React.useState({ loading: false, message: '', type: '' });
+  const router = useRouter();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
