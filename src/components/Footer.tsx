@@ -128,11 +128,11 @@ export default function Footer() {
               <ul className="space-y-4 mt-2 w-full">
                 {[
                   { name: 'About Us', href: '#about' },
-                  { name: 'Top Categories', href: '#categories' },
-                  { name: 'Our Products', href: '#products' },
-                  { name: 'Our Testimonials', href: '#testimonials' },
-                  { name: 'Our Clients', href: '#clients' },
-                  { name: 'Contact Us', href: '#contact' },
+                  { name: 'Top Categories', href: '#Categories' },
+                  { name: 'Our Products', href: '#Products' },
+                  { name: 'Why Choose Us', href: '#why-choose-us' },
+                  { name: 'Testimonials', href: '#Testimonials' },
+                  { name: 'Contact Us', href: '#Contact' },
                 ].map((link) => (
                   <li key={link.name}>
                     <Link href={link.href} className="text-slate-700 hover:text-[#d35422] transition-colors flex items-center justify-center lg:justify-start group text-base font-bold">

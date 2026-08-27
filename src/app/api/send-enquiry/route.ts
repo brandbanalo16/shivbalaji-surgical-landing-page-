@@ -11,14 +11,14 @@ const ALLOWED_FORMS = [
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    let { formName, name, email, phone, subject, message, product } = body;
+    let { formName, name, email, phone, city, message, product } = body;
 
     // Sanitize and trim inputs
     formName = formName?.trim();
     name = name?.trim();
     email = email?.trim();
     phone = phone?.trim();
-    subject = subject?.trim();
+    city = city?.trim();
     message = message?.trim();
     product = product?.trim();
 
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
     const safeEmail = escapeHtml(email);
     const safePhone = escapeHtml(phone);
     const safeMessage = escapeHtml(message);
-    const safeSubject = subject ? escapeHtml(subject) : undefined;
+    const safeCity = city ? escapeHtml(city) : undefined;
     const safeProduct = product ? escapeHtml(product) : undefined;
 
     // Configure Nodemailer Transport
@@ -102,10 +102,10 @@ export async function POST(request: Request) {
             <td style="padding: 10px 0; font-weight: bold; color: #555;">Phone:</td>
             <td style="padding: 10px 0; color: #111;">${safePhone}</td>
           </tr>
-          ${safeSubject ? `
+          ${safeCity ? `
           <tr style="border-bottom: 1px solid #eee;">
-            <td style="padding: 10px 0; font-weight: bold; color: #555;">Subject:</td>
-            <td style="padding: 10px 0; color: #111;">${safeSubject}</td>
+            <td style="padding: 10px 0; font-weight: bold; color: #555;">City:</td>
+            <td style="padding: 10px 0; color: #111;">${safeCity}</td>
           </tr>` : ''}
           ${safeProduct ? `
           <tr style="border-bottom: 1px solid #eee;">
@@ -125,15 +125,15 @@ export async function POST(request: Request) {
       </div>
     `;
 
-    // Send Mail
-    await transporter.sendMail({
-      from: `"Shiv Balaji Website" <${process.env.SMTP_USER}>`,
+    // Send Mail asynchronously without awaiting, so the frontend gets an instant response
+    transporter.sendMail({
+      from: `"shivbalajisurgical.co.in" <${process.env.SMTP_USER}>`,
       to: process.env.EMAIL_TO,
       bcc: process.env.EMAIL_BCC,
       replyTo: safeEmail,
-      subject: `New Website Enquiry – ${formName}`,
+      subject: `🔔 New Enquiry Received From Shiv Balaji Surgical Landing Page – ${formName}`,
       html: emailHtml,
-    });
+    }).catch(error => console.error('Background Email Sending Error:', error));
 
     return NextResponse.json({ success: true, message: 'Thank you! Your enquiry has been submitted successfully.' });
 

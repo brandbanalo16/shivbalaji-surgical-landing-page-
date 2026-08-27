@@ -37,7 +37,7 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
           name: formData.name,
           email: formData.email,
           phone: phoneStr,
-          subject: formData.city,
+          city: formData.city,
           message: formData.message,
         }),
       });

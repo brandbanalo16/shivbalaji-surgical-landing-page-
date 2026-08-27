@@ -54,7 +54,7 @@ export default function Hero() {
           name: formData.name,
           email: formData.email,
           phone: phoneStr,
-          subject: formData.city, // Storing city in subject for this form
+          city: formData.city,
           message: formData.message,
         }),
       });

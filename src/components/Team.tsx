@@ -40,7 +40,7 @@ export default function Team() {
           name: formData.name,
           email: formData.email,
           phone: phoneStr,
-          subject: formData.city,
+          city: formData.city,
           message: formData.message,
         }),
       });
