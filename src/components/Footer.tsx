@@ -30,7 +30,7 @@ export default function Footer() {
     if (phoneStr.startsWith('+91')) phoneStr = phoneStr.slice(3).trim();
 
     try {
-      const res = await fetch('/api/send-enquiry', {
+      const res = await fetch('/send-enquiry.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -187,7 +187,7 @@ export default function Footer() {
                   placeholder="Email Address"
                   value={formData.email}
                   onChange={handleChange}
-                  pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"
+                  pattern="^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$"
                   title="Enter a valid email address."
                   className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2.5 text-[13.5px] text-slate-700 placeholder-slate-400 focus:outline-hidden focus:border-[#d35422] focus:ring-1 focus:ring-[#d35422] transition-all shadow-[0_2px_10px_rgba(0,0,0,0.02)]"
                   required

@@ -32,7 +32,7 @@ export default function Team() {
     if (phoneStr.startsWith('+91')) phoneStr = phoneStr.slice(3).trim();
 
     try {
-      const res = await fetch('/api/send-enquiry', {
+      const res = await fetch('/send-enquiry.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -257,7 +257,7 @@ export default function Team() {
                       name="email"
                       placeholder="Enter Your Email Address"
                       required
-                      pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"
+                      pattern="^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$"
                       title="Enter a valid email address."
                       value={formData.email}
                       onChange={handleChange}

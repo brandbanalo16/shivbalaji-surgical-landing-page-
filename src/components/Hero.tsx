@@ -46,7 +46,7 @@ export default function Hero() {
     if (phoneStr.startsWith('+91')) phoneStr = phoneStr.slice(3).trim();
 
     try {
-      const res = await fetch('/api/send-enquiry', {
+      const res = await fetch('/send-enquiry.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -192,7 +192,7 @@ export default function Hero() {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Email*" required pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$" title="Enter a valid email address." className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#FF5722] focus:ring-2 focus:ring-[#FF5722]/20 outline-hidden transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]" />
+                        <input type="email" id="email" name="email" placeholder="Email Address" required value={formData.email} onChange={handleChange} pattern="^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$" title="Enter a valid email address." className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#FF5722] focus:ring-2 focus:ring-[#FF5722]/20 outline-hidden transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]" />
                       </div>
                       <div>
                         <input type="text" name="city" value={formData.city} onChange={handleChange} placeholder="Your City*" required minLength={2} maxLength={150} className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-[14px] text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#FF5722] focus:ring-2 focus:ring-[#FF5722]/20 outline-hidden transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)]" />

@@ -29,7 +29,7 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
     if (phoneStr.startsWith('+91')) phoneStr = phoneStr.slice(3).trim();
 
     try {
-      const res = await fetch('/api/send-enquiry', {
+      const res = await fetch('/send-enquiry.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -148,7 +148,7 @@ export default function AppointmentModal({ isOpen, onClose }: AppointmentModalPr
               </div>
               <div className="hidden sm:block">
                 <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wide">Email Address <span className="text-red-500">*</span></label>
-                <input type="email" name="email" value={formData.email} onChange={handleChange} pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$" title="Enter a valid email address." className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#FF5722]/20 focus:border-[#FF5722] outline-hidden transition-all shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]" placeholder="john@hospital.com" required />
+                <input type="email" name="email" value={formData.email} onChange={handleChange} pattern="^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$" title="Enter a valid email address." className="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm focus:bg-white focus:ring-2 focus:ring-[#FF5722]/20 focus:border-[#FF5722] outline-hidden transition-all shadow-[inset_0_1px_2px_rgba(0,0,0,0.02)]" placeholder="john@hospital.com" required />
               </div>
             </div>
 
