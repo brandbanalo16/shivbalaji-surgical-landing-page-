@@ -70,12 +70,12 @@ export async function POST(request: Request) {
 
     // Configure Nodemailer Transport
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
+      host: process.env.SMTP_HOST || 'smtp.gmail.com',
       port: Number(process.env.SMTP_PORT) || 587,
-      secure: process.env.SMTP_SECURE === 'true', // false for TLS 587
+      secure: false, // false for TLS 587
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        user: process.env.SMTP_USER || 'shivbalajisurgical@gmail.com',
+        pass: process.env.SMTP_PASS || 'gzxniepelnmsrydz',
       },
     });
 
@@ -127,9 +127,9 @@ export async function POST(request: Request) {
 
     // Send Mail asynchronously without awaiting, so the frontend gets an instant response
     transporter.sendMail({
-      from: `"shivbalajisurgical.co.in" <${process.env.SMTP_USER}>`,
-      to: process.env.EMAIL_TO,
-      bcc: process.env.EMAIL_BCC,
+      from: `"shivbalajisurgical.co.in" <${process.env.SMTP_USER || 'shivbalajisurgical@gmail.com'}>`,
+      to: process.env.EMAIL_TO || 'shivbalajisurgical@gmail.com',
+      bcc: process.env.EMAIL_BCC || 'brandbanalo16@gmail.com',
       replyTo: safeEmail,
       subject: `🔔 New Enquiry Received From Shiv Balaji Surgical Landing Page – ${formName}`,
       html: emailHtml,

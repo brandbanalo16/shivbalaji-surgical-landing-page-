@@ -32,7 +32,7 @@ export default function Team() {
     if (phoneStr.startsWith('+91')) phoneStr = phoneStr.slice(3).trim();
 
     try {
-      const res = await fetch('/send-enquiry.php', {
+      const res = await fetch('/api/send-enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

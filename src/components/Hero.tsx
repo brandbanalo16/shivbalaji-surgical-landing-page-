@@ -31,22 +31,26 @@ const bannerData = [
 export default function Hero() {
   const [formData, setFormData] = React.useState({ name: '', phone: '', email: '', city: '', message: '' });
   const [status, setStatus] = React.useState({ loading: false, message: '', type: '' });
-  const router = useRouter();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    if (name === 'phone') {
+      const sanitized = value.replace(/[^0-9+\s-]/g, '');
+      setFormData(prev => ({ ...prev, [name]: sanitized }));
+    } else {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus({ loading: true, message: '', type: '' });
 
-    // Client-side phone normalization
     let phoneStr = formData.phone.trim();
     if (phoneStr.startsWith('+91')) phoneStr = phoneStr.slice(3).trim();
 
     try {
-      const res = await fetch('/send-enquiry.php', {
+      const res = await fetch('/api/send-enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
